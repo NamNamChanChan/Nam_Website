@@ -37,3 +37,6 @@ medium-exports/
 
 # raw photo originals kept beside blog source notes (web copies live in src/assets/images)
 blog-sources/*/originals/
+
+# local scratch (browser snapshots, one-off scripts)
+.tmp/
