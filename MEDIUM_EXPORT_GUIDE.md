@@ -10,20 +10,19 @@ The export contains:
 - ready-to-use `Photo N - ...` captions; and
 - a `README.txt` containing the five suggested Medium topics.
 
-Medium does not reliably retain local images when an article is pasted, so the text and formatting
-are copied first and the numbered image files are dragged into the Medium editor afterwards.
+For articles with images, copy the text and formatting first, then drag the numbered image files
+into the Medium editor. A text-only export contains the HTML article and topic README.
 
 ## 1. Locate the exporter
 
-In the `Backlink Analysis` workspace, the exporter is located at:
+The exporter is bundled with the Codex `new-blog-post` skill in this repository.
 
 ```text
 .agents/skills/new-blog-post/scripts/to_medium.py
 ```
 
-The script is portable: the source post and export directory can belong to another blog project.
-Run it from the `Backlink Analysis` workspace root, or replace the exporter path with its absolute
-path if working from another directory.
+Run it from the Nam_Website repository root, or use its absolute path when working from another
+directory. The source post and export directory can belong to another blog project.
 
 Requirements:
 
@@ -49,8 +48,7 @@ Before exporting, check the following:
 - The post is final enough to review on Medium.
 - Every image is stored locally; remote image URLs are not supported by this exporter.
 - Every image uses normal Markdown syntax rather than an MDX or HTML component.
-- The cover image appears in the article body. An `ogImage` value in frontmatter alone is not
-  exported.
+- If the article has a cover, include it in the article body so the exporter can find it.
 - Each image has useful alt text and, preferably, an italic caption on the next non-empty line.
 
 Recommended image format:
@@ -95,12 +93,12 @@ The exporter rejects a command unless it receives exactly five non-empty, unique
 
 ## 4. Run the export
 
-From the `Backlink Analysis` workspace root, run:
+From the Nam_Website repository root, run the exporter.
 
 ```bash
 python3 .agents/skills/new-blog-post/scripts/to_medium.py \
-  "<BLOG_PROJECT>/path/to/english-post.md" \
-  "<BLOG_PROJECT>/medium-exports" --next \
+  "src/content/posts/en/<slug>.md" \
+  "medium-exports" --next \
   --topic "<Medium topic 1>" \
   --topic "<Medium topic 2>" \
   --topic "<Medium topic 3>" \
@@ -108,12 +106,12 @@ python3 .agents/skills/new-blog-post/scripts/to_medium.py \
   --topic "<Medium topic 5>"
 ```
 
-Example for Project 14:
+For example, export the Kimi K3 article with these topics.
 
 ```bash
 python3 .agents/skills/new-blog-post/scripts/to_medium.py \
-  "14_Personal_Website/src/content/posts/en/kimi-k3-for-smes-pilot-now-host-later.md" \
-  "14_Personal_Website/medium-exports" --next \
+  "src/content/posts/en/kimi-k3-for-smes-pilot-now-host-later.md" \
+  "medium-exports" --next \
   --topic "Kimi K3" \
   --topic "Open Source AI" \
   --topic "Small Business AI" \
